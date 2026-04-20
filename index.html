@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CCNA – Test IP Addressing (77 pytań)</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --text: #1b2430;
+    --muted: #667085;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-2: #1d4ed8;
+    --ok-bg: #ecfdf3;
+    --ok-text: #166534;
+    --bad-bg: #fef2f2;
+    --bad-text: #b91c1c;
+    --note-bg: #eff6ff;
+    --shadow: 0 12px 30px rgba(15,23,42,0.08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 180px);
+    color: var(--text);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 14px 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #60a5fa);
+    color: white;
+    border-radius: 26px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+  .hero p {
+    margin: 0;
+    opacity: 0.95;
+    line-height: 1.45;
+    font-size: 0.98rem;
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 18px;
+  }
+  .search, .btn, .stat {
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    min-height: 48px;
+  }
+  .search {
+    width: 100%;
+    padding: 0 14px;
+    font-size: 0.98rem;
+  }
+  .btn {
+    padding: 0 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .btn.primary:hover { background: var(--accent-2); }
+  .stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .progress {
+    width: 100%;
+    height: 12px;
+    background: #dbeafe;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 18px;
+  }
+  .bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    transition: width .25s ease;
+  }
+  .q {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .q-head {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .nr {
+    flex: 0 0 auto;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  .q-title {
+    font-size: 1.03rem;
+    line-height: 1.45;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .opts {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 14px;
+  }
+  label.opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    background: #fff;
+  }
+  label.opt:hover {
+    border-color: #bfdbfe;
+    background: #f8fbff;
+  }
+  .opt input {
+    margin-top: 2px;
+    transform: scale(1.12);
+  }
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .result, .explanation {
+    margin-top: 12px;
+    border-radius: 14px;
+    padding: 12px 13px;
+    display: none;
+    line-height: 1.5;
+  }
+  .result.ok {
+    display: block;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+  .result.bad {
+    display: block;
+    background: var(--bad-bg);
+    color: var(--bad-text);
+  }
+  .explanation.show {
+    display: block;
+    background: var(--note-bg);
+    color: var(--text);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 999px;
+    padding: 8px 11px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .answer-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    line-height: 1.55;
+  }
+  .footer-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 12px 10px 70px; }
+    .toolbar {
+      grid-template-columns: 1fr;
+    }
+    .stat, .btn, .search {
+      width: 100%;
+    }
+    .hero {
+      border-radius: 22px;
+      padding: 18px 14px;
+    }
+    .hero h1 { font-size: 1.32rem; }
+    .q { padding: 14px; border-radius: 18px; }
+    .q-title { font-size: 1rem; }
+    .nr {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      min-height: 46px;
+      font-size: 0.95rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>CCNA 1 v7 – IP Addressing</h1>
+    <p>Pełny test w jednym pliku HTML – <b>77 pytań</b>, po polsku, z odpowiedziami i krótkim wyjaśnieniem <b>dlaczego tak jest</b>. Układ jest zoptymalizowany pod telefon.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" class="search" type="text" placeholder="Szukaj po pytaniu, np. /26, multicast, IPv6..." />
+    <button class="btn primary" id="checkAllBtn">Pokaż wynik</button>
+    <div class="stat" id="scoreBox">Wynik: 0 / 77</div>
+  </div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div id="quiz"></div>
+
+  <p class="footer-note">
+    W pytaniach typu <b>dopasowanie</b> podałem gotowe rozwiązanie w czytelnej formie. W pytaniach jednokrotnego i wielokrotnego wyboru możesz zaznaczać odpowiedzi i od razu sprawdzać poprawność.
+  </p>
+</div>
+
+<script>
+const questions = [
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 192.135.250.103 i otrzymuje odpowiedź z kodem 1. Co oznacza ten kod?",
+    options: [
+      "host jest nieosiągalny",
+      "poza zakresem adresu źródłowego",
+      "adres jest nieosiągalny",
+      "komunikacja z celem jest administracyjnie zabroniona"
+    ],
+    correct: 0,
+    explanation: "W ICMPv4 kod 1 w komunikacie Destination Unreachable oznacza „host unreachable”, czyli host docelowy jest nieosiągalny."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping fe80:65ab:dcc1::100 i otrzymuje odpowiedź z kodem 3. Co oznacza ten kod?",
+    options: [
+      "adres jest nieosiągalny",
+      "komunikacja z celem jest administracyjnie zabroniona",
+      "poza zakresem adresu źródłowego",
+      "brak trasy do celu"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 3 w komunikacie Destination Unreachable oznacza „address unreachable”, czyli adres jest nieosiągalny."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 10.10.14.67 i otrzymuje odpowiedź z kodem 0. Co oznacza ten kod?",
+    options: [
+      "sieć jest nieosiągalna",
+      "protokół jest nieosiągalny",
+      "port jest nieosiągalny",
+      "host jest nieosiągalny"
+    ],
+    correct: 0,
+    explanation: "W ICMPv4 kod 0 w komunikacie Destination Unreachable oznacza „network unreachable”, czyli sieć docelowa jest nieosiągalna."
+  },
+  {
+    type: "single",
+    q: "Który protokół wspiera SLAAC, czyli bezstanową autokonfigurację adresów IPv6 na hoście?",
+    options: ["ARPv6", "DHCPv6", "ICMPv6", "UDP"],
+    correct: 2,
+    explanation: "SLAAC korzysta z komunikatów ICMPv6 i Neighbor Discovery. ARPv6 nie istnieje, a DHCPv6 jest inną metodą przydziału adresów."
+  },
+  {
+    type: "info",
+    q: "Trzy metody pozwalają na współistnienie IPv4 i IPv6. Dopasuj metodę do opisu.",
+    answer_html: "<ul><li><b>Dual-stack</b> – pakiety IPv4 i IPv6 współistnieją w tej samej sieci.</li><li><b>Tunneling</b> – pakiet IPv6 jest przenoszony wewnątrz pakietu IPv4.</li><li><b>Translation</b> – pakiety IPv6 są tłumaczone na IPv4 i odwrotnie.</li></ul>",
+    explanation: "Dual-stack oznacza równoległe działanie obu wersji IP. Tunneling „opakowuje” IPv6 w IPv4, a translation zamienia jeden format pakietu na drugi."
+  },
+  {
+    type: "single",
+    q: "Technik używa polecenia ping 127.0.0.1. Co testuje?",
+    options: [
+      "stos TCP/IP na hoście",
+      "łączność między dwoma sąsiednimi urządzeniami Cisco",
+      "łączność między PC a bramą domyślną",
+      "łączność między dwoma komputerami w tej samej sieci",
+      "fizyczne połączenie komputera z siecią"
+    ],
+    correct: 0,
+    explanation: "Adres 127.0.0.1 to adres loopback. Ping do niego sprawdza lokalny stos TCP/IP, a nie realną łączność w sieci."
+  },
+  {
+    type: "single",
+    q: "Administrator używa tracert z PC1 do PC2. Na podstawie wyniku od którego urządzenia powinien zacząć diagnostykę?",
+    options: ["PC2", "R1", "SW2", "R2", "SW1"],
+    correct: 1,
+    explanation: "Jeżeli odpowiedź pojawia się tylko z pierwszego skoku, to diagnostykę warto zacząć od pierwszego routera na trasie, czyli domyślnej bramy – R1."
+  },
+  {
+    type: "single",
+    q: "Który protokół jest używany przez traceroute do wysyłania i odbierania echo-request oraz echo-reply?",
+    options: ["SNMP", "ICMP", "Telnet", "TCP"],
+    correct: 1,
+    explanation: "Traceroute korzysta z komunikatów ICMP do śledzenia drogi pakietu i odbierania odpowiedzi z kolejnych przeskoków."
+  },
+  {
+    type: "single",
+    q: "Jaki komunikat ICMPv6 jest wysyłany, gdy pole Hop Limit w pakiecie IPv6 spadnie do zera i pakiet nie może być dalej przekazany?",
+    options: ["sieć nieosiągalna", "time exceeded", "protokół nieosiągalny", "port nieosiągalny"],
+    correct: 1,
+    explanation: "Gdy Hop Limit osiągnie 0, router odrzuca pakiet i odsyła komunikat „time exceeded”."
+  },
+  {
+    type: "single",
+    q: "Użytkownik uruchamia traceroute po IPv6. W którym momencie router na ścieżce odrzuci pakiet?",
+    options: [
+      "gdy Hop Limit osiągnie 255",
+      "gdy Hop Limit osiągnie 0",
+      "gdy router otrzyma ICMP time exceeded",
+      "gdy host docelowy odpowie echo reply"
+    ],
+    correct: 1,
+    explanation: "Pakiet IPv6 może być przekazywany tylko dopóki Hop Limit jest większy od zera. Gdy spadnie do 0, router go odrzuca."
+  },
+  {
+    type: "single",
+    q: "Jaki jest cel komunikatów ICMP?",
+    options: [
+      "informowanie routerów o zmianach topologii",
+      "zapewnienie dostarczenia pakietu IP",
+      "przekazywanie informacji zwrotnej o transmisji pakietów IP",
+      "monitorowanie procesu zamiany nazwy domenowej na IP"
+    ],
+    correct: 2,
+    explanation: "ICMP służy do informacji zwrotnej i diagnostyki – np. błędów, niedostępności celu czy odpowiedzi ping."
+  },
+  {
+    type: "single",
+    q: "Jakiego adresu źródłowego używa router domyślnie przy uruchomieniu traceroute?",
+    options: [
+      "najwyższego skonfigurowanego adresu IP",
+      "adresu loopback",
+      "adresu IP interfejsu wyjściowego",
+      "najniższego skonfigurowanego adresu IP"
+    ],
+    correct: 2,
+    explanation: "Domyślnie router używa adresu IP interfejsu, przez który wysyła pakiet."
+  },
+  {
+    type: "info",
+    q: "Dopasuj opis do odpowiedniego typu adresu IP.",
+    answer_html: "<ul><li><b>adres link-local</b> → 169.254.1.5</li><li><b>adres TEST-NET</b> → 192.0.2.123</li><li><b>adres eksperymentalny</b> → 240.2.6.255</li><li><b>adres prywatny</b> → 172.19.20.5</li><li><b>adres loopback</b> → 127.0.0.1</li></ul>",
+    explanation: "Zakresy specjalne IPv4 mają określone przeznaczenie: 169.254.0.0/16 to link-local, 127.0.0.0/8 to loopback, 172.16.0.0/12 to prywatne itd."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 192.135.250.103 i otrzymuje odpowiedź z kodem 1. Co oznacza ten kod?",
+    options: [
+      "host jest nieosiągalny",
+      "protokół jest nieosiągalny",
+      "port jest nieosiągalny",
+      "sieć jest nieosiągalna"
+    ],
+    correct: 0,
+    explanation: "W ICMPv4 kod 1 oznacza „host unreachable”."
+  },
+  {
+    type: "single",
+    q: "Która podsieć zawiera adres 192.168.1.96 jako poprawny adres hosta?",
+    options: [
+      "192.168.1.64/26",
+      "192.168.1.32/27",
+      "192.168.1.32/28",
+      "192.168.1.64/29"
+    ],
+    correct: 0,
+    explanation: "Podsieć 192.168.1.64/26 ma zakres hostów 192.168.1.65–192.168.1.126, więc 192.168.1.96 się w nim mieści."
+  },
+  {
+    type: "multi",
+    q: "Po prześledzeniu trasy z PC1 do PC2, które trzy adresy IPv6 pojawiają się po drodze? (Wybierz trzy.)",
+    options: [
+      "2001:DB8:1:1::1",
+      "2001:DB8:1:1::A",
+      "2001:DB8:1:2::2",
+      "2001:DB8:1:2::1",
+      "2001:DB8:1:3::1",
+      "2001:DB8:1:3::2",
+      "2001:DB8:1:4::1"
+    ],
+    correct: [0, 3, 5],
+    explanation: "Poprawne adresy pośrednie to 2001:DB8:1:1::1, 2001:DB8:1:2::1 oraz 2001:DB8:1:3::2. To kolejne skoki widoczne w trasie."
+  },
+  {
+    type: "single",
+    q: "Host wysyła broadcast. Kto go otrzyma?",
+    options: [
+      "wszyscy hosty w tej samej podsieci",
+      "specjalnie zdefiniowana grupa hostów",
+      "najbliższy sąsiad w tej samej sieci",
+      "wszyscy hosty w Internecie"
+    ],
+    correct: 0,
+    explanation: "Broadcast dociera do wszystkich urządzeń w tej samej sieci/podsieci rozgłoszeniowej."
+  },
+  {
+    type: "single",
+    q: "Host wysyła unicast. Kto go otrzyma?",
+    options: [
+      "jeden konkretny host",
+      "specjalnie zdefiniowana grupa hostów",
+      "wszyscy hosty w Internecie",
+      "najbliższy sąsiad w tej samej sieci"
+    ],
+    correct: 0,
+    explanation: "Unicast jest kierowany do jednego, konkretnego odbiorcy."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping fe80:65ab:dcc1::100 i otrzymuje odpowiedź z kodem 4. Co oznacza ten kod?",
+    options: [
+      "port jest nieosiągalny",
+      "host jest nieosiągalny",
+      "protokół jest nieosiągalny",
+      "sieć jest nieosiągalna"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 4 w komunikacie Destination Unreachable oznacza „port unreachable”, czyli port jest nieosiągalny."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 198.133.219.8 i otrzymuje odpowiedź z kodem 0. Co oznacza ten kod?",
+    options: [
+      "sieć jest nieosiągalna",
+      "protokół jest nieosiągalny",
+      "port jest nieosiągalny",
+      "host jest nieosiągalny"
+    ],
+    correct: 0,
+    explanation: "W ICMPv4 kod 0 oznacza „network unreachable”, czyli sieć jest nieosiągalna."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 2001:db8:3040:114::88 i otrzymuje odpowiedź z kodem 4. Co oznacza ten kod?",
+    options: [
+      "port jest nieosiągalny",
+      "host jest nieosiągalny",
+      "protokół jest nieosiągalny",
+      "sieć jest nieosiągalna"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 4 w komunikacie Destination Unreachable oznacza „port unreachable”."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 2001:db8:FACE:39::10 i otrzymuje odpowiedź z kodem 2. Co oznacza ten kod?",
+    options: [
+      "poza zakresem adresu źródłowego",
+      "host jest nieosiągalny",
+      "protokół jest nieosiągalny",
+      "sieć jest nieosiągalna"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 2 oznacza „beyond scope of the source address”, czyli poza zakresem adresu źródłowego."
+  },
+  {
+    type: "single",
+    q: "Jaka jest notacja długości prefiksu dla maski 255.255.255.224?",
+    options: ["/25", "/26", "/27", "/28"],
+    correct: 2,
+    explanation: "255.255.255.224 w zapisie binarnym ma 27 jedynek, więc prefiks to /27."
+  },
+  {
+    type: "single",
+    q: "Ile poprawnych adresów hostów jest dostępnych w podsieci IPv4 z maską /26?",
+    options: ["254", "190", "192", "62", "64"],
+    correct: 3,
+    explanation: "Maska /26 zostawia 6 bitów hosta: 2^6 = 64 adresy, z czego 2 odpadają na adres sieci i broadcast. Zostaje 62."
+  },
+  {
+    type: "single",
+    q: "Która maska podsieci będzie użyta, jeśli dostępnych jest 5 bitów hosta?",
+    options: ["255.255.255.0", "255.255.255.128", "255.255.255.224", "255.255.255.240"],
+    correct: 2,
+    explanation: "5 bitów hosta oznacza 32 − 5 = 27 bitów sieci, czyli /27 = 255.255.255.224."
+  },
+  {
+    type: "single",
+    q: "Administrator dzieli sieć 192.168.10.0/24 na podsieci z maską /26. Ile powstaje równych podsieci?",
+    options: ["1", "2", "4", "8", "16", "64"],
+    correct: 2,
+    explanation: "Przejście z /24 do /26 oznacza pożyczenie 2 bitów. Liczba podsieci to 2^2 = 4."
+  },
+  {
+    type: "info",
+    q: "Dopasuj podsieć do adresu hosta, który do niej należy.",
+    answer_html: "<ul><li><b>192.168.1.32/27</b> → hosty 192.168.1.33–192.168.1.62, broadcast 192.168.1.63</li><li><b>192.168.1.64/27</b> → hosty 192.168.1.65–192.168.1.94, broadcast 192.168.1.95</li><li><b>192.168.1.96/27</b> → hosty 192.168.1.97–192.168.1.126, broadcast 192.168.1.127</li></ul>",
+    explanation: "W pytaniach o dopasowanie najważniejsze jest policzenie zakresu hostów i broadcastu dla każdej podsieci."
+  },
+  {
+    type: "single",
+    q: "Administrator chce utworzyć cztery podsieci z adresu 192.168.1.0/24. Jaki jest adres sieci i maska drugiej używalnej podsieci?",
+    options: [
+      "192.168.1.64 / 255.255.255.192",
+      "192.168.1.32 / 255.255.255.240",
+      "192.168.1.64 / 255.255.255.240",
+      "192.168.1.128 / 255.255.255.192",
+      "192.168.1.8 / 255.255.255.224"
+    ],
+    correct: 0,
+    explanation: "Aby uzyskać 4 podsieci z /24, trzeba pożyczyć 2 bity → /26. Podsieci to .0, .64, .128, .192, więc druga to 192.168.1.64/26."
+  },
+  {
+    type: "single",
+    q: "Ile bitów trzeba pożyczyć z części hosta, aby router obsłużył pięć podłączonych sieci?",
+    options: ["dwa", "trzy", "cztery", "pięć"],
+    correct: 1,
+    explanation: "Trzeba mieć co najmniej 5 podsieci. 2^2 = 4 to za mało, a 2^3 = 8 wystarczy, więc pożyczamy 3 bity."
+  },
+  {
+    type: "single",
+    q: "Ile adresów hostów jest dostępnych w sieci 192.168.10.128/26?",
+    options: ["30", "32", "60", "62", "64"],
+    correct: 3,
+    explanation: "Maska /26 daje 64 adresy łącznie, czyli 62 użyteczne dla hostów."
+  },
+  {
+    type: "single",
+    q: "Ile adresów hostów jest dostępnych w sieci 172.16.128.0 z maską 255.255.252.0?",
+    options: ["510", "512", "1022", "1024", "2046", "2048"],
+    correct: 2,
+    explanation: "255.255.252.0 to /22, czyli 10 bitów hosta. 2^10 − 2 = 1022."
+  },
+  {
+    type: "info",
+    q: "Dopasuj adres IPv4 do odpowiedniej kategorii.",
+    answer_html: "<ul><li><b>Adres prywatny</b> → np. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</li><li><b>Loopback</b> → 127.0.0.0/8</li><li><b>Link-local</b> → 169.254.0.0/16</li><li><b>Multicast</b> → 224.0.0.0/4</li><li><b>Publiczny</b> → spoza zakresów specjalnych</li></ul>",
+    explanation: "W takich zadaniach rozpoznajesz, do jakiego specjalnego zakresu należy adres."
+  },
+  {
+    type: "multi",
+    q: "Które trzy bloki adresowe RFC 1918 są przeznaczone do prywatnego użytku? (Wybierz trzy.)",
+    options: [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "100.64.0.0/14",
+      "169.254.0.0/16",
+      "239.0.0.0/8"
+    ],
+    correct: [0, 1, 2],
+    explanation: "RFC 1918 definiuje dokładnie trzy zakresy prywatne: 10/8, 172.16/12 i 192.168/16."
+  },
+  {
+    type: "single",
+    q: "Jaki jest adres rozgłoszeniowy dla sieci 172.16.16.0/22?",
+    options: [
+      "172.16.16.255",
+      "172.16.20.255",
+      "172.16.19.255",
+      "172.16.23.255",
+      "172.16.255.255"
+    ],
+    correct: 2,
+    explanation: "Maska /22 oznacza blok o rozmiarze 4 w trzecim oktecie: 16–19. Ostatni adres w tym zakresie to 172.16.19.255."
+  },
+  {
+    type: "single",
+    q: "Sieć ma pomieścić 126 hostów. Która maska podsieci zapewni wymaganą liczbę bitów hosta?",
+    options: [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.255.224",
+      "255.255.255.240"
+    ],
+    correct: 1,
+    explanation: "Do 126 hostów potrzeba 7 bitów hosta: 2^7 − 2 = 126. To odpowiada masce /25 = 255.255.255.128."
+  },
+  {
+    type: "single",
+    q: "Pozostając w zakresie 10.16.10.0/24, który adres podsieci można przydzielić sieci z 25 hostami?",
+    options: [
+      "10.16.10.160/26",
+      "10.16.10.128/28",
+      "10.16.10.64/27",
+      "10.16.10.224/26",
+      "10.16.10.240/27",
+      "10.16.10.240/28"
+    ],
+    correct: 2,
+    explanation: "Dla 25 hostów potrzebna jest podsieć /27. Z podanych poprawnie pasuje 10.16.10.64/27."
+  },
+  {
+    type: "single",
+    q: "Jaka jest użyteczna liczba adresów hostów w sieci z maską /26?",
+    options: ["256", "254", "64", "62", "32", "16"],
+    correct: 3,
+    explanation: "Maska /26 daje 64 adresy łącznie, a po odjęciu adresu sieci i broadcastu zostają 62."
+  },
+  {
+    type: "single",
+    q: "Który zakres prefiksu adresów jest zarezerwowany dla multicastu IPv4?",
+    options: [
+      "240.0.0.0 – 254.255.255.255",
+      "224.0.0.0 – 239.255.255.255",
+      "169.254.0.0 – 169.254.255.255",
+      "127.0.0.0 – 127.255.255.255"
+    ],
+    correct: 1,
+    explanation: "Multicast IPv4 korzysta z zakresu klasy D: 224.0.0.0–239.255.255.255."
+  },
+  {
+    type: "info",
+    q: "Dopasuj sieć do odpowiedniego adresu i prefiksu spełniającego wymagania liczby hostów.",
+    answer_html: "<ul><li><b>Sieć A</b> → 192.168.0.128 /25</li><li><b>Sieć B</b> → 192.168.0.0 /26</li><li><b>Sieć C</b> → 192.168.0.96 /27</li><li><b>Sieć D</b> → 192.168.0.80 /30</li></ul>",
+    explanation: "Dobór prefiksu zależy od liczby wymaganych hostów: /25 daje 128 adresów, /26 – 64, /27 – 32, a /30 – 4."
+  },
+  {
+    type: "single",
+    q: "Dlaczego adres 192.168.25.10 nie zadziała jako adres zdalnego urządzenia przez Internet, jeśli szkoły nie używają VPN?",
+    options: [
+      "to adres loopback",
+      "to adres link-local",
+      "to adres prywatny IPv4",
+      "występuje konflikt adresów IP"
+    ],
+    correct: 2,
+    explanation: "192.168.25.10 należy do prywatnego zakresu RFC 1918 i nie jest routowany w publicznym Internecie."
+  },
+  {
+    type: "multi",
+    q: "Które trzy adresy są poprawnymi adresami publicznymi? (Wybierz trzy.)",
+    options: [
+      "198.133.219.17",
+      "192.168.1.245",
+      "10.15.250.5",
+      "128.107.12.117",
+      "172.31.1.25",
+      "64.104.78.227"
+    ],
+    correct: [0, 3, 5],
+    explanation: "Adresy prywatne to 10.0.0.0/8, 172.16.0.0/12 i 192.168.0.0/16, więc publiczne są 198.133.219.17, 128.107.12.117 i 64.104.78.227."
+  },
+  {
+    type: "single",
+    q: "Wiadomość jest wysyłana do wszystkich hostów w zdalnej sieci. Jaki to typ wiadomości?",
+    options: ["limited broadcast", "multicast", "directed broadcast", "unicast"],
+    correct: 2,
+    explanation: "Directed broadcast jest kierowany do wszystkich hostów konkretnej zdalnej sieci."
+  },
+  {
+    type: "multi",
+    q: "Firma ma adres sieci 192.168.1.64 z maską 255.255.255.192. Chce utworzyć dwie podsieci dla 10 i 18 hostów. Które dwie sieci to umożliwią? (Wybierz dwie.)",
+    options: [
+      "192.168.1.16/28",
+      "192.168.1.64/27",
+      "192.168.1.128/27",
+      "192.168.1.96/28",
+      "192.168.1.192/28"
+    ],
+    correct: [1, 3],
+    explanation: "Dla 18 hostów potrzeba /27 (30 hostów użytecznych), a dla 10 hostów wystarczy /28 (14 hostów użytecznych). Z podanych pasują 192.168.1.64/27 i 192.168.1.96/28."
+  },
+  {
+    type: "single",
+    q: "Który adres jest poprawnym lokalnym adresem link-local IPv6?",
+    options: [
+      "FEC8:1::FFFF",
+      "FD80::1:1234",
+      "FE80::1:4545:6578:ABC1",
+      "FE0A::100:7788:998F",
+      "FC90:5678:4251:FFFF"
+    ],
+    correct: 2,
+    explanation: "Adresy link-local IPv6 należą do zakresu FE80::/10."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest najkrótszym poprawnym skrótem adresu 3FFE:1044:0000:0000:00AB:0000:0000:0057?",
+    options: [
+      "3FFE:1044::AB::57",
+      "3FFE:1044::00AB::0057",
+      "3FFE:1044:0:0:AB::57",
+      "3FFE:1044:0:0:00AB::0057",
+      "3FFE:1044:0000:0000:00AB::57",
+      "3FFE:1044:0000:0000:00AB::0057"
+    ],
+    correct: 2,
+    explanation: "W IPv6 można użyć „::” tylko raz i usunąć zera wiodące. Z podanych odpowiedzi poprawny zapis to 3FFE:1044:0:0:AB::57."
+  },
+  {
+    type: "single",
+    q: "Administrator otrzymał prefiks IPv6 2001:DB8::/48. Ile podsieci może utworzyć, jeśli nie wchodzi w część interface ID?",
+    options: ["16", "256", "4096", "65536"],
+    correct: 3,
+    explanation: "Od /48 do /64 pozostaje 16 bitów na podsieci. 2^16 = 65536."
+  },
+  {
+    type: "single",
+    q: "Dany jest prefiks 2001:db8::/48. Jaka będzie ostatnia podsieć po zmianie prefiksu na /52?",
+    options: [
+      "2001:db8:0:f00::/52",
+      "2001:db8:0:8000::/52",
+      "2001:db8:0:f::/52",
+      "2001:db8:0:f000::/52"
+    ],
+    correct: 3,
+    explanation: "Przejście z /48 na /52 daje 4 bity podsieci, czyli 16 podsieci od 0 do F. Ostatnia ma wartość F w tym polu: 2001:db8:0:f000::/52."
+  },
+  {
+    type: "single",
+    q: "Rozważ zakres adresów od 2001:0DB8:BC15:00A0:0000:: do 2001:0DB8:BC15:00AF:0000::. Jaka jest długość prefiksu dla tego zakresu?",
+    options: ["/56", "/60", "/64", "/68"],
+    correct: 1,
+    explanation: "Zakres od 00A0 do 00AF oznacza zmianę tylko w ostatnich 4 bitach czwartego hekstetu. Wspólny prefiks ma więc długość /60."
+  },
+  {
+    type: "single",
+    q: "Jakim typem adresu IPv6 jest FE80::1?",
+    options: ["loopback", "link-local", "multicast", "global unicast"],
+    correct: 1,
+    explanation: "FE80::/10 to zakres link-local."
+  },
+  {
+    type: "single",
+    q: "W schemacie adresowania IPv6 ile maksymalnie podsieci przypada na sub-site?",
+    options: ["0", "4", "16", "256"],
+    correct: 2,
+    explanation: "Jedna cyfra szesnastkowa daje 16 możliwych wartości: 0–F."
+  },
+  {
+    type: "single",
+    q: "Co jest używane w procesie EUI-64 do utworzenia identyfikatora interfejsu IPv6?",
+    options: [
+      "adres MAC interfejsu IPv6",
+      "losowy 64-bitowy adres szesnastkowy",
+      "adres IPv6 z DHCPv6",
+      "adres IPv4 skonfigurowany na interfejsie"
+    ],
+    correct: 0,
+    explanation: "EUI-64 tworzy identyfikator interfejsu na podstawie adresu MAC i wstawia m.in. FF:FE."
+  },
+  {
+    type: "single",
+    q: "Jaki jest prefiks dla adresu hosta 2001:DB8:BC15:A:12AB::1/64?",
+    options: [
+      "2001:DB8:BC15",
+      "2001:DB8:BC15:A",
+      "2001:DB8:BC15:A:1",
+      "2001:DB8:BC15:A:12"
+    ],
+    correct: 1,
+    explanation: "Przy /64 pierwsze 64 bity to część sieciowa, czyli 2001:DB8:BC15:A."
+  },
+  {
+    type: "single",
+    q: "Urządzenie IPv6 wysyła pakiet na FF02::1. Kto jest celem?",
+    options: [
+      "jedno konkretne urządzenie IPv6 na łączu",
+      "wszystkie urządzenia IPv6 na lokalnym łączu/sieci",
+      "tylko serwery DHCPv6",
+      "tylko routery IPv6"
+    ],
+    correct: 1,
+    explanation: "FF02::1 to multicast „all nodes”, czyli wszystkie hosty IPv6 na lokalnym łączu."
+  },
+  {
+    type: "info",
+    q: "Dopasuj adres IPv6 do typu adresu.",
+    answer_html: "<ul><li><b>::1</b> → loopback</li><li><b>FF02::1</b> → multicast do wszystkich węzłów</li><li><b>FF02::1:FFAE:F85F</b> → solicited-node multicast</li><li><b>2001:DB8::BAF:3F57:FE94</b> → global unicast</li></ul>",
+    explanation: "Loopback to ::1, global unicast należy do publicznej przestrzeni IPv6, a adresy FF02::... to multicasty lokalnego łącza."
+  },
+  {
+    type: "single",
+    q: "Który prefiks IPv6 jest zarezerwowany do komunikacji między urządzeniami w tym samym łączu?",
+    options: ["FC00::/7", "2001::/32", "FE80::/10", "FDFF::/7"],
+    correct: 2,
+    explanation: "FE80::/10 to zakres link-local – nie jest routowany poza lokalne łącze."
+  },
+  {
+    type: "single",
+    q: "Który typ adresu IPv6 oznacza dowolny adres unicast przypisany do wielu hostów?",
+    options: ["unique local", "global unicast", "link-local", "anycast"],
+    correct: 3,
+    explanation: "Anycast to adres unicast przypisany wielu urządzeniom; pakiet trafia zwykle do najbliższego."
+  },
+  {
+    type: "multi",
+    q: "Jakie dwa typy adresów unicast IPv6 istnieją? (Wybierz dwa.)",
+    options: ["multicast", "loopback", "link-local", "anycast", "broadcast"],
+    correct: [1, 2],
+    explanation: "Loopback i link-local są odmianami adresów unicast IPv6. Multicast i broadcast nie są unicastem."
+  },
+  {
+    type: "single",
+    q: "Która usługa zapewnia dynamiczne globalne adresowanie IPv6 bez serwera przechowującego listę wolnych adresów?",
+    options: ["stanowy DHCPv6", "SLAAC", "statyczne adresowanie IPv6", "bezstanowy DHCPv6"],
+    correct: 1,
+    explanation: "SLAAC pozwala hostowi samodzielnie zbudować adres na podstawie informacji od routera, bez serwera przechowującego pulę adresów."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 2001:db8:FACE:39::10 i otrzymuje odpowiedź z kodem 3. Co oznacza ten kod?",
+    options: [
+      "adres jest nieosiągalny",
+      "sieć jest nieosiągalna",
+      "host jest nieosiągalny",
+      "protokół jest nieosiągalny"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 3 w komunikacie Destination Unreachable oznacza „address unreachable”."
+  },
+  {
+    type: "single",
+    q: "Host wysyła multicast. Kto go odbierze?",
+    options: [
+      "specjalnie zdefiniowana grupa hostów",
+      "jeden konkretny host",
+      "wszyscy hosty z tym samym adresem IP",
+      "najbliższy sąsiad w tej samej sieci"
+    ],
+    correct: 0,
+    explanation: "Multicast trafia do określonej grupy odbiorców zapisanych do danej grupy multicastowej."
+  },
+  {
+    type: "single",
+    q: "Host wysyła multicast. Kto go odbierze?",
+    options: [
+      "specjalnie zdefiniowana grupa hostów",
+      "jeden konkretny host",
+      "bezpośrednio podłączone urządzenia sieciowe",
+      "najbliższy sąsiad w tej samej sieci"
+    ],
+    correct: 0,
+    explanation: "Multicast trafia do określonej grupy odbiorców, a nie do jednego hosta ani do wszystkich urządzeń."
+  },
+  {
+    type: "single",
+    q: "Host wysyła multicast. Kto go odbierze?",
+    options: [
+      "specjalnie zdefiniowana grupa hostów",
+      "jeden konkretny host",
+      "wszyscy hosty z tym samym adresem IP",
+      "wszyscy hosty w Internecie"
+    ],
+    correct: 0,
+    explanation: "Multicast jest przeznaczony dla określonej grupy odbiorców."
+  },
+  {
+    type: "single",
+    q: "Host wysyła multicast. Kto go odbierze?",
+    options: [
+      "specjalnie zdefiniowana grupa hostów",
+      "jeden konkretny host",
+      "bezpośrednio podłączone urządzenia sieciowe",
+      "wszyscy hosty w Internecie"
+    ],
+    correct: 0,
+    explanation: "Multicast nie oznacza wysyłania do całego Internetu – tylko do określonej grupy hostów."
+  },
+  {
+    type: "single",
+    q: "Host wysyła multicast. Kto go odbierze?",
+    options: [
+      "specjalnie zdefiniowana grupa hostów",
+      "wszyscy hosty w tej samej podsieci",
+      "bezpośrednio podłączone urządzenia sieciowe",
+      "najbliższy sąsiad w tej samej sieci"
+    ],
+    correct: 0,
+    explanation: "Multicast odbiera specjalnie zdefiniowana grupa hostów, nie wszyscy w podsieci."
+  },
+  {
+    type: "single",
+    q: "Host wysyła broadcast. Kto go odbierze?",
+    options: [
+      "wszyscy hosty w tej samej podsieci",
+      "jeden konkretny host",
+      "najbliższy sąsiad w tej samej sieci",
+      "bezpośrednio podłączone urządzenia sieciowe"
+    ],
+    correct: 0,
+    explanation: "Broadcast dociera do wszystkich hostów w danej domenie rozgłoszeniowej."
+  },
+  {
+    type: "single",
+    q: "Host wysyła broadcast. Kto go odbierze?",
+    options: [
+      "wszyscy hosty w tej samej podsieci",
+      "jeden konkretny host",
+      "wszyscy hosty w Internecie",
+      "bezpośrednio podłączone urządzenia sieciowe"
+    ],
+    correct: 0,
+    explanation: "Broadcast jest ograniczony do lokalnej sieci i nie rozchodzi się po całym Internecie."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2001:0db8:0000:0000:0000:a0b0:0008:0001?",
+    options: [
+      "2001:db8::a0b0:8:1",
+      "2001:db8::ab8:1:0:1000",
+      "2001:db80:0:1::80:1",
+      "2001:db80:::1::80:1"
+    ],
+    correct: 0,
+    explanation: "Usuwamy zera wiodące i jeden ciąg zer zastępujemy „::”, więc otrzymujemy 2001:db8::a0b0:8:1."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 fe80:09ea:0000:2200:0000:0000:0fe0:0290?",
+    options: [
+      "fe80:9ea:0:2200::fe0:290",
+      "fe80:9:20::b000:290",
+      "fe80:9ea0::2020:0:bf:e0:9290",
+      "fe80:9ea0::2020::bf:e0:9290"
+    ],
+    correct: 0,
+    explanation: "Skracamy zera wiodące w hekstetach i jeden najdłuższy ciąg zer zapisujemy jako „::”."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2002:0042:0010:c400:0000:0000:0000:0909?",
+    options: [
+      "2002:42:10:c400::909",
+      "200:420:110:c4b::910:0:90",
+      "2002:4200::25:1090:0:99",
+      "2002:42::25:1090:0:99"
+    ],
+    correct: 0,
+    explanation: "Po skróceniu zer poprawny zapis to 2002:42:10:c400::909."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2001:0db8:0000:0000:0ab8:0001:0000:1000?",
+    options: [
+      "2001:db8::ab8:1:0:1000",
+      "2001:db8::a0b0:8:1",
+      "2001:db8:1::ab8:0:1",
+      "2001:db8:0:1::8:1"
+    ],
+    correct: 0,
+    explanation: "Usuwamy zera wiodące, a ciąg kolejnych zer możemy raz zastąpić „::”. Poprawny zapis to 2001:db8::ab8:1:0:1000."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2002:0420:00c4:1008:0025:0190:0000:0990?",
+    options: [
+      "2002:420:c4:1008:25:190::990",
+      "2002:42:10:c400::909",
+      "2002:4200::25:1090:0:99",
+      "2002:42::25:1090:0:99"
+    ],
+    correct: 0,
+    explanation: "Po skróceniu pozostaje 2002:420:c4:1008:25:190::990."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2001:0db8:0000:0000:0000:a0b0:0008:0001?",
+    options: [
+      "2001:db8::a0b0:8:1",
+      "2001:db8:1::ab8:0:1",
+      "2001:db8::ab8:1:0:1000",
+      "2001:db8:0:1::8:1"
+    ],
+    correct: 0,
+    explanation: "Ten adres po kompresji daje 2001:db8::a0b0:8:1."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 fe80:0000:0000:0000:0220:0b3f:f0e0:0029?",
+    options: [
+      "fe80::220:b3f:f0e0:29",
+      "fe80:9ea:0:2200::fe0:290",
+      "fe80:9ea0::2020:0:bf:e0:9290",
+      "fe80:9ea0::2020::bf:e0:9290"
+    ],
+    correct: 0,
+    explanation: "Po kompresji i usunięciu zer wiodących otrzymujemy fe80::220:b3f:f0e0:29."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2001:0db8:0000:0000:0000:a0b0:0008:0001?",
+    options: [
+      "2001:db8::a0b0:8:1",
+      "2001:db8::ab8:1:0:1000",
+      "2001:db80:0:1::80:1",
+      "2001:db8:0:1::8:1"
+    ],
+    correct: 0,
+    explanation: "Poprawny skrót to 2001:db8::a0b0:8:1."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 2002:0042:0010:c400:0000:0000:0000:0909?",
+    options: [
+      "2002:42:10:c400::909",
+      "2002:4200::25:1090:0:99",
+      "2002:420:c4:1008:25:190::990",
+      "2002:42::25:1090:0:99"
+    ],
+    correct: 0,
+    explanation: "Po kompresji adres ma postać 2002:42:10:c400::909."
+  },
+  {
+    type: "single",
+    q: "Który zapis jest poprawnym skrótem adresu IPv6 fe80:09ea:0000:2200:0000:0000:0fe0:0290?",
+    options: [
+      "fe80:9ea:0:2200::fe0:290",
+      "fe80:9ea0::2020:0:bf:e0:9290",
+      "fe80::220:b3f:f0e0:29",
+      "fe80::0220:0b3f:f0e0:0029"
+    ],
+    correct: 0,
+    explanation: "Najkrótszy poprawny zapis z podanych odpowiedzi to fe80:9ea:0:2200::fe0:290."
+  },
+  {
+    type: "single",
+    q: "Użytkownik wykonuje polecenie ping 2001:db8:FACE:39::10 i otrzymuje odpowiedź z kodem 2. Co oznacza ten kod?",
+    options: [
+      "poza zakresem adresu źródłowego",
+      "komunikacja z celem jest administracyjnie zabroniona",
+      "adres jest nieosiągalny",
+      "brak trasy do celu"
+    ],
+    correct: 0,
+    explanation: "W ICMPv6 kod 2 oznacza „beyond scope of the source address”."
+  }
+];
+const quiz = document.getElementById('quiz');
+const scoreBox = document.getElementById('scoreBox');
+const bar = document.getElementById('bar');
+const search = document.getElementById('search');
+const checkAllBtn = document.getElementById('checkAllBtn');
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+}
+
+function render() {
+  quiz.innerHTML = '';
+  questions.forEach((item, index) => {
+    const card = document.createElement('section');
+    card.className = 'q';
+    card.dataset.index = index;
+    card.dataset.search = (item.q + ' ' + (item.options ? item.options.join(' ') : '') + ' ' + (item.explanation || '')).toLowerCase();
+
+    let body = `
+      <div class="q-head">
+        <div class="nr">${index + 1}</div>
+        <div class="q-title">${item.q}</div>
+      </div>
+    `;
+
+    if (item.type === 'single' || item.type === 'multi') {
+      const inputType = item.type === 'single' ? 'radio' : 'checkbox';
+      body += `<div class="opts">`;
+      item.options.forEach((opt, optIndex) => {
+        body += `
+          <label class="opt">
+            <input type="${inputType}" name="q-${index}" value="${optIndex}">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+      body += `</div>
+        <div class="q-actions">
+          <button class="btn primary" onclick="checkQuestion(${index})">Sprawdź</button>
+          <button class="btn" onclick="resetQuestion(${index})">Wyczyść</button>
+        </div>
+        <div class="result" id="result-${index}"></div>
+        <div class="explanation" id="exp-${index}"></div>
+      `;
+    } else {
+      body += `
+        <div class="chip">Pytanie typu dopasowanie / rozwiązanie</div>
+        <div class="answer-box">${item.answer_html}</div>
+        <div class="q-actions" style="margin-top:10px;">
+          <button class="btn primary" onclick="toggleExplanation(${index})">Pokaż wyjaśnienie</button>
+        </div>
+        <div class="explanation" id="exp-${index}"></div>
+      `;
+    }
+
+    card.innerHTML = body;
+    quiz.appendChild(card);
+  });
+}
+
+function getSelected(index) {
+  const card = document.querySelector(`.q[data-index="${index}"]`);
+  return [...card.querySelectorAll('input:checked')].map(el => Number(el.value)).sort((a,b)=>a-b);
+}
+
+function arraysEqual(a,b) {
+  return a.length === b.length && a.every((v,i)=>v===b[i]);
+}
+
+function checkQuestion(index) {
+  const item = questions[index];
+  if (item.type !== 'single' && item.type !== 'multi') return;
+
+  const selected = getSelected(index);
+  const expected = Array.isArray(item.correct) ? item.correct.slice().sort((a,b)=>a-b) : [item.correct];
+  const result = document.getElementById(`result-${index}`);
+  const exp = document.getElementById(`exp-${index}`);
+
+  if (selected.length === 0) {
+    result.className = 'result bad';
+    result.innerHTML = 'Najpierw zaznacz odpowiedź.';
+    exp.className = 'explanation show';
+    exp.innerHTML = `<b>Wyjaśnienie:</b> ${item.explanation}`;
+    updateScore();
+    return;
+  }
+
+  const ok = arraysEqual(selected, expected);
+  result.className = 'result ' + (ok ? 'ok' : 'bad');
+
+  const correctText = expected.map(i => item.options[i]).join('<br>• ');
+  result.innerHTML = ok
+    ? 'Dobrze ✅'
+    : `Niepoprawnie ❌<br><br><b>Poprawna odpowiedź:</b><br>• ${correctText}`;
+
+  exp.className = 'explanation show';
+  exp.innerHTML = `<b>Dlaczego?</b> ${item.explanation}`;
+  updateScore();
+}
+
+function resetQuestion(index) {
+  const card = document.querySelector(`.q[data-index="${index}"]`);
+  card.querySelectorAll('input').forEach(el => el.checked = false);
+  const result = document.getElementById(`result-${index}`);
+  const exp = document.getElementById(`exp-${index}`);
+  if (result) { result.className = 'result'; result.innerHTML = ''; }
+  if (exp) { exp.className = 'explanation'; exp.innerHTML = ''; }
+  updateScore();
+}
+
+function toggleExplanation(index) {
+  const item = questions[index];
+  const exp = document.getElementById(`exp-${index}`);
+  if (exp.classList.contains('show')) {
+    exp.className = 'explanation';
+    exp.innerHTML = '';
+  } else {
+    exp.className = 'explanation show';
+    exp.innerHTML = `<b>Dlaczego?</b> ${item.explanation}`;
+  }
+}
+
+function calculateScore() {
+  let score = 0;
+  let answered = 0;
+  questions.forEach((item, index) => {
+    if (item.type !== 'single' && item.type !== 'multi') return;
+    const selected = getSelected(index);
+    if (!selected.length) return;
+    answered++;
+    const expected = Array.isArray(item.correct) ? item.correct.slice().sort((a,b)=>a-b) : [item.correct];
+    if (arraysEqual(selected, expected)) score++;
+  });
+  return {score, answered, total: questions.filter(q => q.type !== 'info').length};
+}
+
+function updateScore() {
+  const s = calculateScore();
+  scoreBox.textContent = `Wynik: ${s.score} / ${questions.length}`;
+  const percent = Math.round((s.answered / questions.length) * 100);
+  bar.style.width = percent + '%';
+}
+
+checkAllBtn.addEventListener('click', () => {
+  questions.forEach((item, index) => {
+    if (item.type === 'single' || item.type === 'multi') checkQuestion(index);
+  });
+  updateScore();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+search.addEventListener('input', (e) => {
+  const val = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.q').forEach(card => {
+    card.classList.toggle('hidden', val && !card.dataset.search.includes(val));
+  });
+});
+
+render();
+updateScore();
+</script>
+</body>
+</html>
